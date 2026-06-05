@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: paul-site-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: paul_site
+      POSTGRES_USER: paul_site
+      POSTGRES_PASSWORD: paul_site_password
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paul_site -d paul_site"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-data:
